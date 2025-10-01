@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Library Management — Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="wrap" role="application">
+        <header>
+            <div class="brand">
+                <div class="logo">LM</div>
+                <div>
+                    <h1>Library Management — Demo</h1>
+                    <p class="lead">Add, borrow, return, and manage books. Data is stored locally in your browser.</p>
+                </div>
+            </div>
+            <div class="controls">
+                <input id="q" class="search" placeholder="Search by title, author, or ISBN..."
+                    aria-label="Search books">
+                <button id="addBook" class="btn">+ Add Book</button>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                        <div>
+                            <strong id="count"></strong>
+                            <div class="small">books in catalogue</div>
+                        </div>
+                        <div class="small">Tip: click Borrow / Return in row actions</div>
+                    </div>
+
+                    <div style="overflow:auto;max-height:520px">
+                        <table id="booksTable" aria-live="polite">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Year</th>
+                                    <th>ISBN</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <footer>
+                    <span class="muted">Local demo — data saved in browser localStorage. Clear storage to reset.</span>
+                </footer>
+            </section>
+
+            <aside class="sidebar">
+                <div class="card">
+                    <h3>Quick Add</h3>
+                    <div class="muted">Add a book quickly from the sidebar</div>
+                    <label for="title">Title</label>
+                    <input id="title" type="text" placeholder="E.g. Pride and Prejudice">
+                    <label for="author">Author</label>
+                    <input id="author" type="text" placeholder="E.g. Jane Austen">
+                    <label for="year">Year</label>
+                    <input id="year" type="number" placeholder="2020">
+                    <label for="isbn">ISBN</label>
+                    <input id="isbn" type="text" placeholder="978-...">
+                    <div class="actions">
+                        <button id="quickAdd" class="btn">Add</button>
+                        <button id="importSample" class="btn ghost">Load Samples</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modal for add/edit -->
+    <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal" role="document">
+            <h2 id="modalTitle">Add Book</h2>
+            <label for="m_title">Title</label>
+            <input id="m_title" type="text">
+            <label for="m_author">Author</label>
+            <input id="m_author" type="text">
+            <label for="m_year">Year</label>
+            <input id="m_year" type="number">
+            <label for="m_isbn">ISBN</label>
+            <input id="m_isbn" type="text">
+            <label for="m_notes">Notes</label>
+            <textarea id="m_notes"></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+                <button id="cancel" class="icon-btn">Cancel</button>
+                <button id="save" class="btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
